@@ -225,7 +225,14 @@ export default function ForOwnersPage() {
                   </p>
                 </div>
 
-                <Button className="w-full">Ontvang een precieze offerte</Button>
+                <div>
+                  <p id="demo-form-offerte" className="mb-2 text-sm font-medium">
+                    Dit formulier is een voorbeeld en verstuurt niets.
+                  </p>
+                  <fieldset disabled aria-describedby="demo-form-offerte" className="min-w-0 opacity-60">
+                    <Button className="w-full">Ontvang een precieze offerte</Button>
+                  </fieldset>
+                </div>
 
                 <p className="text-xs text-charcoal/50 text-center">
                   *Schatting gebaseerd op gemiddelde bezettingsgraad van 75%

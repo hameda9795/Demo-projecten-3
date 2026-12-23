@@ -123,7 +123,11 @@ export function Footer() {
               <h4 className="font-display font-semibold text-xl mb-1">Blijf op de hoogte</h4>
               <p className="text-white/60 text-sm">Schrijf u in voor onze nieuwsbrief met tips en aanbiedingen</p>
             </div>
-            <form className="flex gap-3 w-full md:w-auto">
+            <form onSubmit={(e) => e.preventDefault()} className="w-full md:w-auto">
+              <p id="demo-form-nieuwsbrief" className="mb-3 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-nieuwsbrief" className="min-w-0 flex gap-3 opacity-60">
               <Input
                 type="email"
                 placeholder="Uw e-mailadres"
@@ -132,6 +136,7 @@ export function Footer() {
               <Button type="submit" className="whitespace-nowrap">
                 Inschrijven
               </Button>
+              </fieldset>
             </form>
           </div>
         </div>

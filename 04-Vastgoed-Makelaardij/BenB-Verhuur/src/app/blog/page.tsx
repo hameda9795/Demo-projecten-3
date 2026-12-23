@@ -241,7 +241,11 @@ export default function BlogPage() {
               Schrijf u in voor onze nieuwsbrief en ontvang maandelijks de beste 
               reistips en exclusive aanbiedingen.
             </p>
-            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-nieuwsbrief-blog" className="mb-4 text-sm font-medium text-white">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-nieuwsbrief-blog" className="min-w-0 flex flex-col sm:flex-row gap-3 max-w-md mx-auto opacity-60">
               <Input
                 type="email"
                 placeholder="Uw e-mailadres"
@@ -250,6 +254,7 @@ export default function BlogPage() {
               <Button className="h-12 bg-terracotta hover:bg-terracotta-600 whitespace-nowrap">
                 Inschrijven
               </Button>
+              </fieldset>
             </form>
           </div>
         </motion.div>
