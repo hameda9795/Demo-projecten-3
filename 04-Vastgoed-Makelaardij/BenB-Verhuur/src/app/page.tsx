@@ -508,7 +508,14 @@ export default function HomePage() {
                   <p className="text-sm text-charcoal/50">*Op basis van 75% bezettingsgraad</p>
                 </div>
 
-                <Button className="w-full">Bereken precieze inkomsten</Button>
+                <div>
+                  <p id="demo-form-inkomsten" className="mb-2 text-sm font-medium">
+                    Dit formulier is een voorbeeld en verstuurt niets.
+                  </p>
+                  <fieldset disabled aria-describedby="demo-form-inkomsten" className="min-w-0 opacity-60">
+                    <Button className="w-full">Bereken precieze inkomsten</Button>
+                  </fieldset>
+                </div>
               </div>
             </motion.div>
           </div>

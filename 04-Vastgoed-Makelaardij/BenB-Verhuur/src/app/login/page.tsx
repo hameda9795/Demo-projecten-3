@@ -15,29 +15,10 @@ export default function LoginPage() {
   const [email, setEmail] = useState("demo@example.com");
   const [password, setPassword] = useState("demo123");
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState<"guest" | "owner">("guest");
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError("");
-
-    // Simulate login
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    if (email === "demo@example.com" && password === "demo123") {
-      // Redirect based on selected tab
-      if (activeTab === "owner") {
-        router.push("/eigenaarsdashboard");
-      } else {
-        router.push("/gastenportaal");
-      }
-    } else {
-      setError("Ongeldige inloggegevens. Probeer demo / demo123");
-      setIsLoading(false);
-    }
+  const openDemo = () => {
+    router.push(activeTab === "owner" ? "/eigenaarsdashboard" : "/gastenportaal");
   };
 
   return (
@@ -123,7 +104,11 @@ export default function LoginPage() {
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
             <div>
               <label className="block text-sm font-medium text-charcoal mb-2">
                 E-mailadres
@@ -175,21 +160,22 @@ export default function LoginPage() {
               </Link>
             </div>
 
-            {error && (
-              <div className="p-3 bg-red-50 text-red-600 text-sm rounded-lg">
-                {error}
-              </div>
-            )}
-
             <Button
               type="submit"
               className="w-full h-12 text-base"
-              isLoading={isLoading}
             >
               Inloggen
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={openDemo}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
 
           {/* Demo Credentials */}
           <div className="mt-6 p-4 bg-sage/10 rounded-xl border border-sage/20">

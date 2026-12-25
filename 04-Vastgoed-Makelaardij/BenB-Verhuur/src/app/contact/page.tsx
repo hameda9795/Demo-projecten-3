@@ -56,19 +56,6 @@ export default function ContactPage() {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-  };
 
   return (
     <main className="min-h-screen bg-cream pt-24 lg:pt-32 pb-32">
@@ -98,20 +85,11 @@ export default function ContactPage() {
           >
             <Card>
               <CardContent className="p-8">
-                {isSubmitted ? (
-                  <div className="text-center py-12">
-                    <div className="w-16 h-16 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Send className="w-8 h-8 text-sage" />
-                    </div>
-                    <h3 className="font-display text-2xl font-bold text-charcoal mb-2">
-                      Bericht verstuurd!
-                    </h3>
-                    <p className="text-charcoal/60">
-                      We nemen zo snel mogelijk contact met u op.
+                  <form onSubmit={(e) => e.preventDefault()}>
+                    <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                      Dit formulier is een voorbeeld en verstuurt niets.
                     </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                     <div className="grid md:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-charcoal mb-2">
@@ -185,13 +163,12 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       className="w-full h-12"
-                      isLoading={isSubmitting}
                     >
                       <Send className="w-4 h-4 mr-2" />
                       Verstuur bericht
                     </Button>
+                    </fieldset>
                   </form>
-                )}
               </CardContent>
             </Card>
 

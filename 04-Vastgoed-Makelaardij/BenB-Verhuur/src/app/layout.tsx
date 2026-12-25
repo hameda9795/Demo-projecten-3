@@ -19,6 +19,11 @@ export default function RootLayout({
   return (
     <html lang="nl">
       <body className="antialiased">
+        <div className="bg-cream lg:pt-[72px]">
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-charcoal text-white">
+            Dit is een demowebsite van TechSolutionsUtrecht. VakantieHuizen Pro is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
+        </div>
         <FloatingNav />
         {children}
         <FloatingCTA />

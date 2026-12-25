@@ -217,12 +217,16 @@ export function BookingWidget({
       )}
 
       {/* Book Button */}
-      <Button
-        className="w-full h-14 text-lg font-semibold shadow-lg shadow-terracotta/30"
-        disabled={!checkIn || !checkOut}
-      >
-        {checkIn && checkOut ? "Direct boeken" : "Selecteer datums"}
-      </Button>
+      <p id="demo-form-boeken" className="mb-2 text-sm font-medium text-charcoal">
+        Dit formulier is een voorbeeld en verstuurt niets.
+      </p>
+      <fieldset disabled aria-describedby="demo-form-boeken" className="min-w-0 opacity-60">
+        <Button
+          className="w-full h-14 text-lg font-semibold shadow-lg shadow-terracotta/30"
+        >
+          {checkIn && checkOut ? "Direct boeken" : "Selecteer datums"}
+        </Button>
+      </fieldset>
 
       {/* No extra costs note */}
       <p className="text-center text-xs text-charcoal/50 mt-3">
